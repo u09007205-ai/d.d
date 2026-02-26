@@ -1,0 +1,272 @@
+:root {
+    --accent-color: #ffd700;
+    --vip-blue: #00a2ff;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: #000;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.vip-container {
+    height: 100vh;
+    background: radial-gradient(circle at center, #0a1931 0%, #000 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    position: relative;
+}
+
+/* Score */
+.balance-pill {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--accent-color);
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    padding: 10px 25px;
+    margin: 0 auto;
+    width: fit-content;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.gold-coin {
+    width: 30px;
+    margin-right: 10px;
+}
+
+#score {
+    font-size: 1.8rem;
+    font-weight: 900;
+}
+
+.pro-title {
+    font-size: 3.5rem;
+    text-align: center;
+    background: linear-gradient(to bottom, #f9d423, #ff4e50);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+    margin-top: 5px;
+}
+
+/* Progress */
+.status-bar {
+    width: 90%;
+    margin: 10px auto;
+}
+
+.level-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #ffd700;
+    margin-bottom: 5px;
+}
+
+.progress-container {
+    height: 10px;
+    background: #111;
+    border-radius: 10px;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+    transition: width 0.3s;
+}
+
+/* Clicker */
+.game-core {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.coin-wrapper {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.shield-frame {
+    width: 100%;
+    height: 100%;
+    background: url('https://png.pngtree.com/png-vector/20220712/ourmid/pngtree-golden-shield-badge-logo-design-png-image_5885012.png') no-repeat center;
+    background-size: contain;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-inner {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid var(--accent-color);
+    background: #000;
+}
+
+.image-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s;
+}
+
+.neon-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0, 162, 255, 0.2) 0%, transparent 70%);
+    z-index: -1;
+}
+
+/* Tap Effect (Uchuvchi sonlar) */
+.tap-num {
+    position: absolute;
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 900;
+    pointer-events: none;
+    animation: floatUp 0.8s forwards;
+    z-index: 9999;
+    text-shadow: 0 0 15px var(--accent-color);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-150px) scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* Footer */
+.vip-menu {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 12px;
+    border-radius: 20px;
+    border: 2px solid var(--accent-color);
+}
+
+.menu-item {
+    background: none;
+    border: none;
+    color: #777;
+    font-weight: bold;
+    font-size: 0.7rem;
+}
+
+.menu-item.active {
+    color: #fff;
+    text-shadow: 0 0 5px #fff;
+}
+
+/* Modal (100$ oynasi) */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    background: #111;
+    border: 3px solid #ffd700;
+    border-radius: 30px;
+    padding: 30px;
+    width: 80%;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    font-size: 1.8rem;
+    color: #ffd700;
+    margin-bottom: 15px;
+}
+
+.prize-box {
+    background: rgba(255, 215, 0, 0.1);
+    border: 2px dashed #ffd700;
+    padding: 15px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+.prize-amount {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 20px #ffd700;
+}
+
+.modal-btn {
+    background: #ffd700;
+    border: none;
+    padding: 12px 30px;
+    color: #000;
+    font-weight: 900;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.energy-box {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 1rem;
+    color: var(--accent-color);
+    text-align: center;
+}
+
+.vip-badges {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.badge {
+    border: 1px solid #ffd700;
+    padding: 3px 10px;
+    font-size: 0.6rem;
+    color: #ffd700;
+}

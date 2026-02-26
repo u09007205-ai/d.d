@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hamster VIP Evolution</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="vip-container" id="main-bg">
+        <header class="vip-header">
+            <div class="balance-pill">
+                <img src="https://avatars.mds.yandex.net/i?id=b7522ff278d464abe688326a4336666067ad52ab-5232644-images-thumbs&n=13" class="gold-coin">
+                <span id="score">0</span>
+            </div>
+            <div class="pro-title">PRO</div>
+        </header>
+
+        <div class="status-bar">
+            <div class="level-info">
+                <span id="rank-name">Yangi boshlovchi</span>
+                <span id="next-level-val">0 / 100</span>
+            </div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <main class="game-core">
+            <div class="coin-wrapper" onclick="handleTap(event)">
+                <div class="shield-frame">
+                    <div class="neon-glow" id="glow"></div>
+                    <div class="image-inner">
+                        <img id="hamster-img" src="https://img.bgstatic.com/multiLang/image/social/ed5cf65578a2cb17d2f6124f3c342c441727343516660.jpg">
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="vip-footer">
+            <div class="energy-box">
+                ⚡️ <span id="energy-text">5000</span> / 5000
+            </div>
+            <nav class="vip-menu">
+                <button class="menu-item active">Exchange</button>
+                <button class="menu-item">Mine</button>
+                <button class="menu-item">Friends</button>
+                <button class="menu-item">Airdrop</button>
+            </nav>
+            <div class="vip-badges">
+                <div class="badge">★★★ VIP</div>
+                <div class="badge">★★★ VIP</div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="reward-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">TABRIKLAYMIZ! 🏆</div>
+            <div class="modal-body">
+                <div class="prize-box">
+                    <span class="prize-amount">100$</span>
+                </div>
+                <p>Siz 300 ball to'pladingiz va mukofotni qo'lga kiritdingiz!</p>
+            </div>
+            <button class="modal-btn" onclick="closeModal()">RAHMAT!</button>
+        </div>
+    </div>
+
+    <script src="js.js"></script>
+</body>
+</html>
